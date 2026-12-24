@@ -47,7 +47,7 @@ Modalidades consultadas (códigos do manual da API): 4 concorrência eletrônica
 
 **Classificação.** As regras estão em [`src/radar/classify.py`](src/radar/classify.py). O objeto é normalizado (minúsculas, sem acento) e comparado com prefixos de palavras por categoria. Vence a categoria com mais palavras distintas encontradas; empate é decidido por uma ordem de prioridade fixa; sem nenhuma palavra, é "outros". Cada item guarda as palavras que casaram, então a decisão é auditável. É heurística e erra: na primeira carga local (2.536 itens), 512 ficaram em "outros".
 
-**Boas maneiras com a fonte.** User-Agent identificando o repositório, 1 s entre requisições, janelas de 10 dias, tentativas com espera crescente.
+**Boas maneiras com a fonte.** User-Agent identificando o repositório, 1,5 s entre requisições, janelas de 10 dias, tentativas com espera crescente.
 
 ## 🛠 Tecnologias
 

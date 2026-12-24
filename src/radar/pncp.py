@@ -10,7 +10,7 @@ import requests
 BASE = "https://pncp.gov.br/api/consulta/v1/contratacoes"
 USER_AGENT = "radar-licitacoes-ro (+https://github.com/gabcrrstt/radar-licitacoes-ro)"
 PAGE_SIZE = 50
-DELAY = 1.0  # segundos entre requisições
+DELAY = 1.5  # segundos entre requisições
 MAX_DESCRIPTION = 500
 
 # Códigos de modalidade do manual da API de consulta do PNCP.
@@ -28,7 +28,7 @@ class PncpError(RuntimeError):
     pass
 
 
-def _get(session: requests.Session, url: str, params: dict, retries: int = 4) -> dict:
+def _get(session: requests.Session, url: str, params: dict, retries: int = 6) -> dict:
     """GET com tentativas e espera crescente. 204/corpo vazio = sem resultados."""
     last: Exception | None = None
     for attempt in range(retries):
@@ -40,6 +40,9 @@ def _get(session: requests.Session, url: str, params: dict, retries: int = 4) ->
                 last = PncpError("resposta vazia")
             elif r.status_code == 200:
                 return r.json()
+            elif r.status_code == 429:  # limite de taxa: espera bem mais antes de tentar de novo
+                last = PncpError("HTTP 429")
+                time.sleep(min(float(r.headers.get("Retry-After", 0)), 120) or 20 * (attempt + 1))
             else:
                 last = PncpError(f"HTTP {r.status_code}")
         except (requests.RequestException, ValueError) as exc:

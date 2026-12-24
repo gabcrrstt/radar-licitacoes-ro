@@ -42,7 +42,7 @@ REGRAS: dict[str, list[str]] = {
         "obra", "reforma", "construc", "pavimenta", "asfalt", "engenharia", "edifica",
         "alvenaria", "drenagem", "terraplan", "recapeamento", "calcada", "ponte", "cimento",
         "tijolo", "tinta", "pintura", "cobertura", "telhado", "saneamento basico",
-        "manutencao predial", "ampliacao", "paviment", "bueiro",
+        "manutencao predial", "ampliacao", "paviment", "bueiro", "ferramenta", "playground",
     ],
     "ti-e-informatica": [
         "informatica", "computador", "notebook", "software", "sistema de gestao", "licenca de uso",
@@ -69,13 +69,15 @@ REGRAS: dict[str, list[str]] = {
     "eventos": [
         "evento", "festival", "show", "palco", "sonorizacao", "cerimonial", "trio eletrico",
         "decoracao", "tenda", "feira", "festividade", "carnaval", "natal", "aniversario",
-        "apresentacao artistic", "banda", "iluminacao cenica",
+        "apresentacao artistic", "banda", "iluminacao cenica", "artistic", "campeonato",
+        "arbitragem", "esportiv",
     ],
     "servicos-gerais": [
         "servicos gerais", "vigilancia", "portaria", "seguranca patrimonial", "manutencao",
         "mao de obra", "terceirizad", "copeira", "recepcion", "motorista", "locacao",
         "lavanderia", "transporte", "ar condicionado", "elevador", "gerador", "reprograf",
         "dedicacao exclusiva", "consultoria", "assessoria", "treinamento", "capacitacao",
+        "curso", "inscricoes", "agenciamento", "passagens",
     ],
 }
 

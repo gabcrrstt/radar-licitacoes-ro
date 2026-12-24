@@ -59,7 +59,8 @@ def main() -> None:
         fresh, errors = collect(args.days, incremental=bool(current))
         if not fresh and not current:
             raise SystemExit("PNCP sem resposta e sem dados anteriores: " + "; ".join(errors))
-        store.merge(current, fresh)
+        current = store.merge(current, fresh)
+    current = store.merge(current, list(current.values()))  # reclassifica com as regras atuais
     current = store.prune(current, now.date(), now)
 
     ok_at = meta_old.get("atualizado_em")

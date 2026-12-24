@@ -16,6 +16,8 @@ from radar.classify import CATEGORIAS, classify, normalize_text
         ("Material de escritório: papel A4, caneta e grampeador", "material-de-escritorio"),
         ("Organização de evento com palco e sonorização", "eventos"),
         ("Serviços de vigilância e portaria com mão de obra dedicada", "servicos-gerais"),
+        ("Arbitragem de jogos do campeonato municipal", "eventos"),
+        ("Inscrições para curso de capacitação", "servicos-gerais"),
         ("Aquisição de brinquedos pedagógicos", "outros"),
     ],
 )

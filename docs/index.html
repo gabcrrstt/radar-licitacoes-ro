@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Licitações RO</title>
+<meta name="description" content="Licitações públicas de Rondônia do PNCP, por categoria, com prazo de propostas e feed RSS. Para pequenos negócios e MEIs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radar de Licitações RO">
+<meta property="og:description" content="Licitações abertas em Rondônia por categoria, com prazo, valor e feed RSS.">
+<meta property="og:image" content="https://gabcrrstt.github.io/radar-licitacoes-ro/cover.png">
+<meta property="og:url" content="https://gabcrrstt.github.io/radar-licitacoes-ro/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radar de Licitações RO">
+<meta name="twitter:description" content="Licitações abertas em Rondônia por categoria, com prazo, valor e feed RSS.">
+<meta name="twitter:image" content="https://gabcrrstt.github.io/radar-licitacoes-ro/cover.png">
+<link rel="alternate" type="application/rss+xml" title="Todas as categorias" href="feeds/todas.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="kicker">PNCP · Rondônia</p>
+  <h1>Radar de Licitações</h1>
+  <p class="lead">Compras públicas de Rondônia, separadas por ramo, para quem tem um pequeno negócio ou é MEI.</p>
+  <p class="stamp" id="stamp">carregando…</p>
+</header>
+
+<main>
+  <section class="numbers" aria-label="Números de hoje">
+    <div class="num"><span class="n" id="n-novos">–</span><span class="l">publicadas ontem e hoje</span><span class="v" id="v-novos"></span></div>
+    <div class="num"><span class="n" id="n-abertas">–</span><span class="l">abertas para proposta</span><span class="v" id="v-abertas"></span></div>
+    <div class="num"><span class="n" id="n-total">–</span><span class="l">na janela de 60 dias</span><span class="v" id="v-total"></span></div>
+  </section>
+
+  <p class="disclaimer">⚠ Resumo automático dos dados do PNCP, sem valor oficial. Confirme sempre no edital oficial (link em cada item) antes de participar.</p>
+
+  <section class="filters" aria-label="Filtros">
+    <input id="q" type="search" placeholder="Buscar: merenda, notebook, asfalto…" aria-label="Buscar">
+    <label class="check"><input type="checkbox" id="open" checked> Só abertas para proposta</label>
+    <select id="cat" aria-label="Categoria"></select>
+    <select id="city" aria-label="Cidade"></select>
+    <select id="org" aria-label="Órgão"></select>
+    <select id="mod" aria-label="Modalidade"></select>
+    <select id="sort" aria-label="Ordenar">
+      <option value="prazo">Prazo mais próximo</option>
+      <option value="pub">Mais recentes</option>
+      <option value="valor">Maior valor</option>
+    </select>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <ol class="list" id="list"></ol>
+  <button id="more" class="more" hidden>Mostrar mais</button>
+
+  <section class="rss">
+    <h2>Siga seu ramo por RSS</h2>
+    <p>Cole o endereço do feed no seu leitor RSS (Feedly, Inoreader, Thunderbird…). Cada feed traz as 50 publicações mais recentes da categoria.</p>
+    <ul id="feeds"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Fonte: <a href="https://pncp.gov.br/api/consulta/swagger-ui/index.html">API de consulta do PNCP</a> (Portal Nacional de Contratações Públicas), dados abertos. Prazos em horário de Brasília. A classificação por categoria usa <a href="https://github.com/gabcrrstt/radar-licitacoes-ro/blob/main/src/radar/classify.py">regras de palavras-chave públicas</a> e pode errar.</p>
+  <p>Projeto de <a href="https://gabcrrstt.github.io/">Gabrielly Cristine</a> · <a href="https://github.com/gabcrrstt/radar-licitacoes-ro">código no GitHub</a> · MIT</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
